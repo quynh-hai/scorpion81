@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Settings — Scorpion81</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/scorpion81-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body data-title-key="meta.admin">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/img/scorpion81-logo.svg" alt="Scorpion81 logo" width="34" height="34" />
+        <span>Scorpion81</span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../" data-i18n="nav.home">Home</a>
+          <a href="../checklist/" data-i18n="nav.apps">Checklist</a>
+          <a href="../support/" data-i18n="nav.support">Support</a>
+          <a href="../terms/" data-i18n="nav.terms">Terms</a>
+          <a href="../delete-account/" data-i18n="nav.delete_account">Delete Account</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="page-header" style="padding-bottom: 18px;">
+        <div class="breadcrumb">
+          <a href="../" data-i18n="nav.home">Home</a>
+          <span>/</span>
+          <span id="adm-breadcrumb">Admin Settings</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div>
+            <span class="eyebrow" id="adm-eyebrow">Site Configuration Studio</span>
+            <h1 id="adm-title" style="margin-bottom: 6px;">Admin Settings</h1>
+            <p class="lead" id="adm-subtitle">
+              Edit brand info, contact email, app listings, and store links with live preview. Export <code>config.js</code> to commit permanent changes to GitHub.
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+            <span class="badge" id="adm-status-badge">Using default config.js</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-logout" style="display: none;">Sign out</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real Admin Login Gate (shown when Supabase is configured and user is signed out) -->
+      <section class="card" id="admin-login-card" style="display: none; max-width: 460px; margin: 12px auto 48px; padding: 34px;">
+        <div class="feature-icon" style="margin-bottom: 16px;">🔐</div>
+        <h2 id="login-title" style="margin-bottom: 6px;">Admin Sign In</h2>
+        <p class="section-sub" id="login-subtitle">Sign in with your authorized Supabase admin account to edit and publish live website settings.</p>
+        <form id="admin-login-form" class="form-grid" style="margin-top: 20px;">
+          <div class="field">
+            <label for="login-email" id="lbl-login-email">Admin Email</label>
+            <input id="login-email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="login-password" id="lbl-login-password">Password</label>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <div id="login-error" class="callout callout-warning" style="display: none; margin: 4px 0;"></div>
+          <button type="submit" class="btn btn-primary" id="btn-login-submit">Sign In</button>
+        </form>
+      </section>
+
+      <div id="admin-app-shell">
+      <div class="callout callout-info" id="adm-info-note" style="margin-top: 0; margin-bottom: 24px;">
+        <strong>How saving works (Cloud + Local):</strong> Connect Supabase in <code>assets/js/supabase-config.js</code> to enable real login and save changes live for every visitor. Until connected, clicking <strong>Save Preview</strong> stores changes in this browser (<code>localStorage</code>).
+      </div>
+
+      <div class="admin-layout">
+        <aside class="admin-sidebar" role="tablist" aria-label="Admin sections">
+          <button type="button" class="admin-tab active" data-tab="general">
+            <span>⚙️</span>
+            <span id="tab-lbl-general">Brand &amp; General</span>
+          </button>
+          <button type="button" class="admin-tab" data-tab="content">
+            <span>📝</span>
+            <span id="tab-lbl-content">Content (EN / VI)</span>
+          </button>
+          <button type="button" class="admin-tab" data-tab="apps">
+            <span>📱</span>
+            <span id="tab-lbl-apps">Apps Manager</span>
+          </button>
+          <button type="button" class="admin-tab" data-tab="export">
+            <span>🚀</span>
+            <span id="tab-lbl-export">Export &amp; Publish</span>
+          </button>
+        </aside>
+
+        <div>
+          <!-- General Panel -->
+          <section class="card admin-panel active" id="panel-general">
+            <h2 id="gen-heading">Brand &amp; General Settings</h2>
+            <p class="section-sub" id="gen-sub">Core identity, contact email, repository URL, and legal update date.</p>
+            <div class="form-grid">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="cfg-brand" id="lbl-brand">Developer / Brand Name</label>
+                  <input id="cfg-brand" type="text" placeholder="Scorpion81" />
+                </div>
+                <div class="field">
+                  <label for="cfg-email" id="lbl-email">Support Email</label>
+                  <input id="cfg-email" type="email" placeholder="support@scorpion81.com" />
+                  <span class="field-hint" id="hint-email">Used on Support, Terms, Privacy, and Delete Account pages.</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfg-github" id="lbl-github">GitHub Repository URL</label>
+                <input id="cfg-github" type="url" placeholder="https://github.com/quynh-hai/scorpion81" />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="cfg-updated" id="lbl-updated">Policy Last Updated Date</label>
+                  <input id="cfg-updated" type="date" />
+                </div>
+                <div class="field">
+                  <label for="cfg-lang" id="lbl-lang">Default Language (fallback)</label>
+                  <select id="cfg-lang">
+                    <option value="en">English (EN)</option>
+                    <option value="vi">Tiếng Việt (VI)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 26px 0 18px;" />
+            <h3 id="preview-heading">Quick Preview Pages</h3>
+            <div class="quick-preview-grid">
+              <a class="quick-preview-link" href="../" target="_blank"><span>Home</span><span>↗</span></a>
+              <a class="quick-preview-link" href="../checklist/" target="_blank"><span>Checklist</span><span>↗</span></a>
+              <a class="quick-preview-link" href="../checklist/privacy/" target="_blank"><span>Privacy</span><span>↗</span></a>
+              <a class="quick-preview-link" href="../support/" target="_blank"><span>Support</span><span>↗</span></a>
+              <a class="quick-preview-link" href="../terms/" target="_blank"><span>Terms</span><span>↗</span></a>
+              <a class="quick-preview-link" href="../delete-account/" target="_blank"><span>Delete Account</span><span>↗</span></a>
+            </div>
+          </section>
+
+          <!-- Content Overrides Panel -->
+          <section class="card admin-panel" id="panel-content">
+            <h2 id="cnt-heading">Content Overrides (EN / VI)</h2>
+            <p class="section-sub" id="cnt-sub">Leave any field blank to keep the default built-in text.</p>
+
+            <h3 style="margin-top: 22px;">🇺🇸 English (EN)</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ovr-en-eyebrow" id="lbl-en-eyebrow">Home badge / eyebrow</label>
+                <input id="ovr-en-eyebrow" type="text" placeholder="Independent App Developer" />
+              </div>
+              <div class="field">
+                <label for="ovr-en-subtitle" id="lbl-en-subtitle">Home intro paragraph</label>
+                <textarea id="ovr-en-subtitle" placeholder="Building simple, fast, and reliable mobile apps..."></textarea>
+              </div>
+              <div class="field">
+                <label for="ovr-en-response" id="lbl-en-response">Support response time</label>
+                <input id="ovr-en-response" type="text" placeholder="We typically reply within 1–2 business days..." />
+              </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid var(--border); margin: 26px 0 18px;" />
+            <h3>🇻🇳 Tiếng Việt (VI)</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ovr-vi-eyebrow" id="lbl-vi-eyebrow">Nhãn nhỏ trang chủ</label>
+                <input id="ovr-vi-eyebrow" type="text" placeholder="Nhà phát triển ứng dụng độc lập" />
+              </div>
+              <div class="field">
+                <label for="ovr-vi-subtitle" id="lbl-vi-subtitle">Đoạn giới thiệu trang chủ</label>
+                <textarea id="ovr-vi-subtitle" placeholder="Xây dựng các ứng dụng di động đơn giản, nhanh và đáng tin cậy..."></textarea>
+              </div>
+              <div class="field">
+                <label for="ovr-vi-response" id="lbl-vi-response">Thời gian phản hồi hỗ trợ</label>
+                <input id="ovr-vi-response" type="text" placeholder="Chúng tôi thường phản hồi trong vòng 1–2 ngày làm việc..." />
+              </div>
+            </div>
+          </section>
+
+          <!-- Apps Manager Panel -->
+          <section class="card admin-panel" id="panel-apps">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+              <div>
+                <h2 id="apps-heading" style="margin-bottom: 4px;">Apps Manager</h2>
+                <p class="section-sub" id="apps-sub">Manage app cards on the Home page, store buttons, and account deletion options.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-add-app">+ Add App</button>
+            </div>
+            <div id="admin-apps-list"></div>
+          </section>
+
+          <!-- Export & Publish Panel -->
+          <section class="card admin-panel" id="panel-export">
+            <h2 id="exp-heading">Export &amp; Publish to GitHub</h2>
+            <p class="section-sub" id="exp-sub">Generate the final <code>assets/js/config.js</code> file to make your changes live for every visitor.</p>
+            <div class="actions" style="margin-top: 18px;">
+              <button type="button" class="btn btn-primary" id="btn-download-config">Download config.js</button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-config">Copy config.js</button>
+              <button type="button" class="btn btn-secondary" id="btn-export-json">Export JSON</button>
+              <label class="btn btn-secondary" style="margin: 0;">
+                <span id="lbl-import-json">Import JSON</span>
+                <input type="file" id="input-import-json" accept=".json,application/json" style="display: none;" />
+              </label>
+            </div>
+            <pre class="code-preview" id="config-code-preview"></pre>
+          </section>
+
+          <!-- Sticky Action Bar -->
+          <div class="admin-action-bar">
+            <div class="actions" style="margin: 0;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-cloud" style="display: none;">Publish Live (Cloud)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-save-local">Save Preview</button>
+              <a class="btn btn-secondary btn-sm" href="../" id="btn-open-home">Open Home ↗</a>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-local">Reset to defaults</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Scorpion81. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="../support/" data-i18n="nav.support">Support</a>
+        <a href="../terms/" data-i18n="nav.terms">Terms</a>
+        <a href="../checklist/privacy/" data-i18n="footer.privacy">Checklist Privacy</a>
+        <a href="../delete-account/" data-i18n="footer.delete">Delete Account</a>
+        <a data-config-github href="https://github.com/quynh-hai/scorpion81" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

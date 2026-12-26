@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist — App by Scorpion81</title>
+  <meta name="description" content="Checklist by Scorpion81 — A clean and lightweight checklist app for everyday tasks, travel packing, shopping, and routines." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/checklist-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body data-title-key="meta.checklist">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/img/scorpion81-logo.svg" alt="Scorpion81 logo" width="34" height="34" />
+        <span>Scorpion81</span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../" data-i18n="nav.home">Home</a>
+          <a href="./" class="active" data-i18n="nav.apps">Checklist</a>
+          <a href="../support/" data-i18n="nav.support">Support</a>
+          <a href="../terms/" data-i18n="nav.terms">Terms</a>
+          <a href="../delete-account/" data-i18n="nav.delete_account">Delete Account</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="../" data-i18n="nav.home">Home</a>
+          <span>/</span>
+          <span data-i18n="checklist.breadcrumb">Checklist</span>
+        </div>
+
+        <div class="checklist-hero">
+          <div>
+            <div style="display: flex; align-items: center; gap: 18px; margin-bottom: 18px;">
+              <img class="app-icon-lg" src="../assets/img/checklist-icon.svg" alt="Checklist app icon" width="88" height="88" />
+              <div>
+                <span class="eyebrow blue" style="margin-bottom: 6px;" data-i18n="checklist.eyebrow">Productivity App</span>
+                <h1 style="margin: 0;" data-i18n="checklist.title">Checklist</h1>
+              </div>
+            </div>
+            <p class="lead" data-i18n="checklist.subtitle">
+              Turn messy tasks into clear, satisfying progress. Create daily routines, packing lists, shopping checklists, and step-by-step workflows in seconds.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" data-store="ios" aria-disabled="true" target="_blank" rel="noopener noreferrer" data-i18n="checklist.store_soon">App Store — Coming Soon</a>
+              <a class="btn btn-secondary" data-store="android" aria-disabled="true" target="_blank" rel="noopener noreferrer" data-i18n="checklist.play_soon">Google Play — Coming Soon</a>
+            </div>
+            <div class="card-links" style="margin-top: 18px;">
+              <a href="privacy/" data-i18n="checklist.privacy_btn">Privacy Policy</a>
+              <a href="../support/" data-i18n="checklist.support_btn">Get Support</a>
+            </div>
+          </div>
+
+          <div class="phone-mock" aria-hidden="true">
+            <div class="phone-notch"></div>
+            <div class="phone-title">
+              <span data-i18n="checklist.mock_title">Weekend Trip</span>
+              <span class="phone-progress">2 / 4</span>
+            </div>
+            <div class="mock-item done">
+              <span class="mock-check">✓</span>
+              <span data-i18n="checklist.mock_i1">Book train tickets</span>
+            </div>
+            <div class="mock-item done">
+              <span class="mock-check">✓</span>
+              <span data-i18n="checklist.mock_i2">Pack charger &amp; adapter</span>
+            </div>
+            <div class="mock-item">
+              <span class="mock-check"></span>
+              <span data-i18n="checklist.mock_i3">Prepare ID &amp; wallet</span>
+            </div>
+            <div class="mock-item">
+              <span class="mock-check"></span>
+              <span data-i18n="checklist.mock_i4">Check weather forecast</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="checklist.features_title">Designed to stay out of your way</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="feature-icon">✅</div>
+            <h3 data-i18n="checklist.f1_title">Fast list creation</h3>
+            <p class="section-sub" data-i18n="checklist.f1_desc">Add, check off, reorder, and organize items smoothly with zero unnecessary menus.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">🔁</div>
+            <h3 data-i18n="checklist.f2_title">Reusable templates</h3>
+            <p class="section-sub" data-i18n="checklist.f2_desc">Reset recurring checklists for travel, groceries, workdays, or weekly reviews anytime.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">🛡️</div>
+            <h3 data-i18n="checklist.f3_title">Clear privacy &amp; control</h3>
+            <p class="section-sub" data-i18n="checklist.f3_desc">Know exactly what data is used, and delete your account and synced data whenever you choose.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="checklist.links_title">Documentation &amp; Policies</h2>
+        </div>
+        <div class="grid-3">
+          <a class="card card-hover" href="privacy/" style="text-decoration: none; color: inherit;">
+            <h3 style="color: var(--accent);" data-i18n="checklist.links_privacy">Checklist Privacy Policy</h3>
+            <p class="section-sub" data-i18n="checklist.links_privacy_desc">Learn how Checklist collects, stores, and protects your information.</p>
+          </a>
+          <a class="card card-hover" href="../delete-account/" style="text-decoration: none; color: inherit;">
+            <h3 style="color: var(--accent);" data-i18n="checklist.links_delete">Delete Account</h3>
+            <p class="section-sub" data-i18n="checklist.links_delete_desc">Instructions to permanently delete your Checklist account and data.</p>
+          </a>
+          <a class="card card-hover" href="../terms/" style="text-decoration: none; color: inherit;">
+            <h3 style="color: var(--accent);" data-i18n="checklist.links_terms">Terms of Use</h3>
+            <p class="section-sub" data-i18n="checklist.links_terms_desc">General terms covering Scorpion81 apps.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Scorpion81. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="../support/" data-i18n="nav.support">Support</a>
+        <a href="../terms/" data-i18n="nav.terms">Terms</a>
+        <a href="privacy/" data-i18n="footer.privacy">Checklist Privacy</a>
+        <a href="../delete-account/" data-i18n="footer.delete">Delete Account</a>
+        <a href="../admin/" data-i18n="footer.admin">Admin</a>
+        <a data-config-github href="https://github.com/quynh-hai/scorpion81" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

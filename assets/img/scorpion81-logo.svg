@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <rect width="64" height="64" rx="16" fill="#111827"/>
+  <!-- Tail curving up over top -->
+  <path d="M32 49 C32 41, 32 34, 32 28 C32 20, 38 15, 44 15 C47.5 15, 49.5 17.2, 49.5 20 C49.5 22.5, 47.6 24.4, 45.2 24.4 C43.5 24.4, 42.3 23.3, 42.3 21.8"
+        stroke="#F97316" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stinger tip -->
+  <path d="M42.3 21.8 L39.2 19.6" stroke="#FB923C" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Core body segments -->
+  <rect x="27" y="27" width="10" height="7" rx="3.5" fill="#F8FAFC"/>
+  <rect x="28" y="35.5" width="8" height="6" rx="3" fill="#F8FAFC" opacity="0.9"/>
+  <rect x="29" y="43" width="6" height="5" rx="2.5" fill="#F8FAFC" opacity="0.78"/>
+  <!-- Left & right pincers -->
+  <path d="M27.5 29 C22 27.5, 17 24, 15.5 18.5 C14.8 15.8, 16.5 13.5, 19.2 13.5 C21.2 13.5, 22.8 14.8, 23 16.8"
+        stroke="#F8FAFC" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M36.5 29 C40.5 27.8, 43 26.2, 44.5 24"
+        stroke="#F8FAFC" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+  <!-- Side legs left -->
+  <path d="M27.5 32.5 L19 34 L15 39" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M28 38.5 L20 41.5 L17 47.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+  <!-- Side legs right -->
+  <path d="M36.5 32.5 L45 34 L49 39" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M36 38.5 L44 41.5 L47 47.5" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+  <!-- Subtle accent dot -->
+  <circle cx="32" cy="18" r="2.2" fill="#F97316"/>
+</svg>

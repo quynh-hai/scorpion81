@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account — Scorpion81</title>
+  <meta name="description" content="Instructions and request form to permanently delete your Scorpion81 app account and associated data." />
+  <link rel="icon" type="image/svg+xml" href="../assets/img/scorpion81-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body data-title-key="meta.delete_account">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img src="../assets/img/scorpion81-logo.svg" alt="Scorpion81 logo" width="34" height="34" />
+        <span>Scorpion81</span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="../" data-i18n="nav.home">Home</a>
+          <a href="../checklist/" data-i18n="nav.apps">Checklist</a>
+          <a href="../support/" data-i18n="nav.support">Support</a>
+          <a href="../terms/" data-i18n="nav.terms">Terms</a>
+          <a href="./" class="active" data-i18n="nav.delete_account">Delete Account</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container narrow">
+      <section class="page-header">
+        <div class="breadcrumb">
+          <a href="../" data-i18n="nav.home">Home</a>
+          <span>/</span>
+          <span data-i18n="delete.breadcrumb">Delete Account</span>
+        </div>
+        <span class="eyebrow" data-i18n="delete.eyebrow">Account &amp; Data Removal</span>
+        <h1 data-i18n="delete.title">Delete Your Account</h1>
+        <p class="lead" data-i18n="delete.subtitle">
+          If you created an account in any Scorpion81 app (such as Checklist), you can permanently delete your account and associated data using either method below.
+        </p>
+      </section>
+
+      <article class="prose">
+        <div class="callout callout-warning" data-i18n-html="delete.warning">
+          <strong>Permanent action:</strong> Deleting your account cannot be undone. Once processed, your profile and synced data are permanently removed from our active systems.
+        </div>
+
+        <h2 data-i18n="delete.opt1_title">Option 1: Delete directly in the app (fastest)</h2>
+        <ol>
+          <li data-i18n-html="delete.opt1_i1">Open the Scorpion81 app (e.g., <strong>Checklist</strong>) and sign in to your account.</li>
+          <li data-i18n-html="delete.opt1_i2">Go to <strong>Settings</strong> → <strong>Account</strong>.</li>
+          <li data-i18n-html="delete.opt1_i3">Select <strong>Delete Account</strong> and confirm the prompt.</li>
+        </ol>
+        <p class="meta-note" data-i18n="delete.opt1_note">In-app deletion begins immediately and completes within a few moments.</p>
+
+        <h2 data-i18n="delete.opt2_title">Option 2: Request deletion via email</h2>
+        <p data-i18n="delete.opt2_desc">
+          If you no longer have access to the app, fill out the form below to generate a pre-filled deletion request email to our support team.
+        </p>
+
+        <form id="delete-account-form" class="form-grid">
+          <div class="field">
+            <label for="del-app" data-i18n="delete.field_app">App name</label>
+            <select id="del-app" name="app" required>
+              <option value="Checklist">Checklist</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="del-email" data-i18n="delete.field_email">Email address registered with the account</label>
+            <input id="del-email" name="email" type="email" required data-i18n-placeholder="delete.field_email_ph" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="del-note" data-i18n="delete.field_note">Additional note (optional)</label>
+            <textarea id="del-note" name="note" data-i18n-placeholder="delete.field_note_ph" placeholder="Optional details to help locate your account..."></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-danger" data-i18n="delete.submit_btn">Open email request</button>
+          </div>
+          <p class="meta-note" style="margin: 0;">
+            <span data-i18n="delete.email_hint">This opens your default email app addressed to</span>
+            <a data-config-email href="mailto:support@scorpion81.com">support@scorpion81.com</a>.
+          </p>
+        </form>
+
+        <h2 data-i18n="delete.data_title">What data is deleted and what may be retained</h2>
+        <p><strong data-i18n="delete.data_deleted_title">Data permanently deleted:</strong></p>
+        <ul>
+          <li data-i18n="delete.data_deleted_i1">Your account profile, email address, and login credentials.</li>
+          <li data-i18n="delete.data_deleted_i2">All checklists, tasks, items, and synced user content tied to your account.</li>
+          <li data-i18n="delete.data_deleted_i3">Account preferences and cloud backup copies stored in active databases.</li>
+        </ul>
+        <p><strong data-i18n="delete.data_retained_title">Temporary retention / exceptions:</strong></p>
+        <ul>
+          <li data-i18n="delete.data_retained_i1">Email verification messages and security/audit logs may be kept for up to 30 days (or longer if required by law) to prevent abuse and confirm completion.</li>
+          <li data-i18n="delete.data_retained_i2">Anonymized, aggregated crash statistics that cannot identify you.</li>
+        </ul>
+
+        <h2 data-i18n="delete.timeline_title">Processing timeline</h2>
+        <p data-i18n-html="delete.timeline_body">
+          Email deletion requests are verified and processed within <strong>7 business days</strong>. We will send a confirmation reply once your account and data have been removed.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Scorpion81. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="../support/" data-i18n="nav.support">Support</a>
+        <a href="../terms/" data-i18n="nav.terms">Terms</a>
+        <a href="../checklist/privacy/" data-i18n="footer.privacy">Checklist Privacy</a>
+        <a href="./" data-i18n="footer.delete">Delete Account</a>
+        <a href="../admin/" data-i18n="footer.admin">Admin</a>
+        <a data-config-github href="https://github.com/quynh-hai/scorpion81" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/supabase-config.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

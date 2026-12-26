@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scorpion81 — Independent App Developer</title>
+  <meta name="description" content="Scorpion81 — Independent mobile app developer building clean, reliable apps including Checklist." />
+  <link rel="icon" type="image/svg+xml" href="assets/img/scorpion81-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-title-key="meta.home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="assets/img/scorpion81-logo.svg" alt="Scorpion81 logo" width="34" height="34" />
+        <span>Scorpion81</span>
+      </a>
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./" class="active" data-i18n="nav.home">Home</a>
+          <a href="checklist/" data-i18n="nav.apps">Checklist</a>
+          <a href="support/" data-i18n="nav.support">Support</a>
+          <a href="terms/" data-i18n="nav.terms">Terms</a>
+          <a href="delete-account/" data-i18n="nav.delete_account">Delete Account</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">VI</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" data-i18n-aria="nav.menu" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <img class="hero-logo" src="assets/img/scorpion81-logo.svg" alt="Scorpion81 emblem" width="96" height="96" />
+          <div>
+            <span class="eyebrow" data-i18n="home.eyebrow">Independent App Developer</span>
+            <h1 data-i18n="home.title">Scorpion81</h1>
+            <p class="lead" data-i18n="home.subtitle">
+              Building simple, fast, and reliable mobile apps designed to keep your everyday life organized — with clear privacy practices and zero unnecessary clutter.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="checklist/" data-i18n="home.cta_apps">Explore Checklist</a>
+              <a class="btn btn-secondary" href="support/" data-i18n="home.cta_support">Contact Support</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="home.apps_title">Apps</h2>
+            <p class="section-sub" data-i18n="home.apps_sub">Carefully crafted utilities focused on clarity and speed.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" id="apps-list">
+          <article class="card card-hover app-card">
+            <img class="app-icon" src="assets/img/checklist-icon.svg" alt="Checklist app icon" width="68" height="68" />
+            <div class="app-meta">
+              <h3>Checklist</h3>
+              <div class="badge-row">
+                <span class="badge badge-green" data-i18n="home.status_live">Available</span>
+                <span class="badge badge-blue">iOS · Android</span>
+                <span class="badge" data-i18n="home.badge_account">Optional account</span>
+              </div>
+              <p class="section-sub" data-i18n="home.checklist_desc">
+                A clean and lightweight checklist app to organize daily tasks, travel packing, shopping lists, and recurring routines — sync seamlessly or keep it simple.
+              </p>
+              <div class="card-links">
+                <a href="checklist/" data-i18n="home.view_app">View app</a>
+                <a href="checklist/privacy/" data-i18n="home.privacy_policy">Privacy Policy</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card app-card coming-soon-card">
+            <div class="feature-icon feature-icon-lg">✨</div>
+            <div class="app-meta">
+              <h3 data-i18n="home.coming_soon_title">More apps in development</h3>
+              <p class="section-sub" style="margin-top: 8px;" data-i18n="home.coming_soon_desc">
+                New productivity and everyday utility apps are being designed and tested. Follow Scorpion81 on GitHub or check back soon for updates.
+              </p>
+              <div class="card-links">
+                <a data-config-github href="https://github.com/quynh-hai/scorpion81" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="home.principles_title">How we build</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="feature-icon">⚡</div>
+            <h3 data-i18n="home.p1_title">Simple by default</h3>
+            <p class="section-sub" data-i18n="home.p1_desc">Every screen solves one clear job with fast interactions and minimal friction.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">🔒</div>
+            <h3 data-i18n="home.p2_title">Privacy respected</h3>
+            <p class="section-sub" data-i18n="home.p2_desc">Transparent policies and straightforward account deletion for every app that uses an account.</p>
+          </div>
+          <div class="card">
+            <div class="feature-icon">💬</div>
+            <h3 data-i18n="home.p3_title">Direct support</h3>
+            <p class="section-sub" data-i18n="home.p3_desc">Questions, feedback, or bug reports go straight to the developer — no endless ticket loops.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 Scorpion81. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="support/" data-i18n="nav.support">Support</a>
+        <a href="terms/" data-i18n="nav.terms">Terms</a>
+        <a href="checklist/privacy/" data-i18n="footer.privacy">Checklist Privacy</a>
+        <a href="delete-account/" data-i18n="footer.delete">Delete Account</a>
+        <a href="admin/" data-i18n="footer.admin">Admin</a>
+        <a data-config-github href="https://github.com/quynh-hai/scorpion81" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
